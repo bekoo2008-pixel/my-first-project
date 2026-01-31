@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LUX CASH</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    height:100vh;
+    background: linear-gradient(180deg,#0b1d2a,#16394f);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* ❄️ SNOW */
+.snow span{
+    position:absolute;
+    top:-10px;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    to{ transform: translateY(110vh); }
+}
+
+/* CARD */
+.card{
+    background:rgba(0,0,0,0.55);
+    padding:30px;
+    width:330px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,255,255,0.25);
+    z-index:2;
+}
+
+h2{
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.btn-add{ background:#00e676; }
+.btn-out{ background:#ff5252; color:white; }
+.btn-help{ background:#2979ff; color:white; }
+.btn-ref{ background:#ffd600; }
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    margin-top:10px;
+    font-size:15px;
+}
+
+.step{ display:none; margin-top:15px; }
+
+.qr img{
+    width:200px;
+    margin-top:10px;
+    border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="card">
+    <h2>❄️ LUX CASH</h2>
+
+    <button class="btn-add" onclick="step1()">💳 Пополнить</button>
+    <button class="btn-out" onclick="withdraw()">➖ Вывести</button>
+    <button class="btn-help" onclick="help()">❓ Помощь</button>
+    <button class="btn-ref">🔗 Реферальная ссылка</button>
+
+    <!-- ПОПОЛНЕНИЕ -->
+    <div class="step" id="s1">
+        <p>📩 Отправьте ID 1WIN</p>
+        <input placeholder="Введите ID" oninput="step2()">
+    </div>
+
+    <div class="step" id="s2">
+        <p>💰 Введите сумму пополнения</p>
+        <p>Минимум: 35 | Максимум: 50000</p>
+        <input type="number" min="35" max="50000" oninput="step3(this.value)">
+    </div>
+
+    <div class="step" id="s3">
+        <p>ℹ️ Оплатите и отправьте скриншот чека<br>
+        в течение 5 минут.<br>
+        Чек должен быть в формате картинки 📎</p>
+
+        <div class="qr">
+            <img src="https://24.kompanion.kg/qr/#0002010102115401032550015qr.kompanion.kg010410051012996221195002120211130212330401005303417520460125909KOMPANION3411BEKBOLOT+A.6304C92A">
+        </div>
+    </div>
+
+    <!-- ВЫВОД -->
+    <div class="step" id="out">
+        <p>➖ Для вывода средств</p>
+        <p>Отправьте ваш ID и сумму оператору</p>
+    </div>
+
+    <!-- ПОМОЩЬ -->
+    <div class="step" id="help">
+        <p>❓ Помощь</p>
+        <p>
+            • Минимум пополнения — 35<br>
+            • Максимум — 50000<br>
+            • Отправляйте чек картинкой<br>
+            • Время оплаты — 5 минут
+        </p>
+    </div>
+</div>
+
+<script>
+function step1(){
+    hideAll();
+    document.getElementById("s1").style.display="block";
+}
+
+function step2(){
+    document.getElementById("s2").style.display="block";
+}
+
+function step3(val){
+    if(val>=35 && val<=50000){
+        document.getElementById("s3").style.display="block";
+    }
+}
+
+function withdraw(){
+    hideAll();
+    document.getElementById("out").style.display="block";
+}
+
+function help(){
+    hideAll();
+    document.getElementById("help").style.display="block";
+}
+
+function hideAll(){
+    document.querySelectorAll(".step").forEach(e=>e.style.display="none");
+}
+
+/* ❄️ SNOW */
+const snow = document.getElementById("snow");
+for(let i=0;i<90;i++){
+    let s=document.createElement("span");
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=3+Math.random()*5+"s";
+    s.style.opacity=Math.random();
+    snow.appendChild(s);
+}
+</script>
+
+</body>
+</html>
